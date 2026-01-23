@@ -1,13 +1,25 @@
 import api from './api';
 
 class ExpenseService {
+
   getAllExpenses() {
-    return api.get('/api/all');
+    return api.get('/auth/all');
   }
 
-   createExpense() {
-    return api.post('/api/create');
+   create(category,date,description,amount) {
+    return api
+      .post("/auth/create", {
+        description,
+        category,
+        amount,
+        date
+      })
+      .then(response => {
+        return response.data;
+      });
   }
+
+  
 }
 
-export default new UserService();
+export default new ExpenseService();

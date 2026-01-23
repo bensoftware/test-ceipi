@@ -7,8 +7,8 @@ const setup = (store) => {
     (config) => {
       const token = TokenService.getLocalAccessToken();
       if (token) {
-        
-        config.headers["x-access-token"] = token; // for Node.js Express back-end
+        // For the test has been done using  Node.js Express as back-end
+        config.headers["x-access-token"] = token; 
       }
       return config;
     },
@@ -46,7 +46,6 @@ const setup = (store) => {
           }
         }
       }
-
       return Promise.reject(err);
     }
   );
