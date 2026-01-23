@@ -65,6 +65,39 @@ In the project directory, you can run:
 - `npm run build` - Builds the app for production to the `build` folder
 - `npm run eject` - **Note: this is a one-way operation!** Ejects from Create React App
 
+## Docker Setup
+
+### Development with Docker Compose
+
+1. **Make sure Docker and Docker Compose are installed**
+
+2. **Start the application in development mode**
+   ```bash
+   docker-compose up --build
+   ```
+
+   This will start the React development server with hot reloading on [http://localhost:3000](http://localhost:3000).
+
+3. **Stop the application**
+   ```bash
+   docker-compose down
+   ```
+
+### Production Deployment
+
+1. **Build and run for production**
+   ```bash
+   docker-compose -f docker-compose.prod.yml up --build
+   ```
+
+   This serves the built application using nginx on port 80.
+
+### Environment Configuration
+
+- **API Base URL**: Configure the backend API URL using the `REACT_APP_API_BASE_URL` environment variable
+- **Default**: `http://localhost:8080/api` (for local development)
+- **Production**: Update to your production backend URL in `docker-compose.prod.yml`
+
 ## Project Structure
 
 ```

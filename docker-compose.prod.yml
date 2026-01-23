@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  frontend:
+    build: .
+    ports:
+      - "80:80"
+    environment:
+      - REACT_APP_API_BASE_URL=http://your-backend-host:8080/api
+    networks:
+      - expense-network
+
+  # Note: The backend API server is not included in this compose file
+  # Update the REACT_APP_API_BASE_URL to point to your actual backend
+  # For example: http://backend:8080/api if backend is in another compose
+
+networks:
+  expense-network:
+    driver: bridge
