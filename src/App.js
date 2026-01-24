@@ -10,6 +10,9 @@ import Profile from "./components/profile.component";
 import BoardUser from "./components/board-user.component";
 import BoardModerator from "./components/board-moderator.component";
 import BoardAdmin from "./components/board-admin.component";
+import Expense from "./components/expense.component ";
+import Expenses from "./components/expense-list.componet";
+
 import { logout } from "./actions/auth";
 import { clearMessage } from "./actions/message";
 import { history } from './helpers/history';
@@ -68,7 +71,7 @@ class App extends Component {
         <div>
           <nav className="navbar navbar-expand navbar-dark bg-dark">
             <Link to={"/"} className="navbar-brand">
-              EXPENSES MANAGEMENT
+              EXPENSES TRAKING
             </Link>
             <div className="navbar-nav mr-auto">
               <li className="nav-item">
@@ -78,11 +81,16 @@ class App extends Component {
               </li>
 
               <li className="nav-item">
-                <Link to={"/expenses"} className="nav-link">
-                  My Expenses
+                <Link to={"/expense"} className="nav-link">
+                  Creates An expense
                 </Link>
               </li>
 
+              <li className="nav-item">
+                <Link to={"/expense/list"} className="nav-link">
+                  My expenses
+                </Link>
+              </li>
               {showModeratorBoard && (
                 <li className="nav-item">
                   <Link to={"/mod"} className="nav-link">
@@ -144,6 +152,9 @@ class App extends Component {
               <Route exact path="/login" component={Login} />
               <Route exact path="/register" component={Register} />
               <Route exact path="/profile" component={Profile} />
+              <Route exact path="/expense" component={Expense} />
+              <Route exact path="/expense/list" component={Expenses} />
+
               <Route path="/user" component={BoardUser} />
               <Route path="/mod" component={BoardModerator} />
               <Route path="/admin" component={BoardAdmin} />
